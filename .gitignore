@@ -1,0 +1,10 @@
+.env
+__pycache__/
+
+.env.*
+!.env.example
+.streamlit/secrets.toml
+venv/
+.venv/
+.DS_Store
+*.zip
