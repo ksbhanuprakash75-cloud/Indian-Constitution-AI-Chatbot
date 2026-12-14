@@ -1,4 +1,59 @@
-# Samvidhana | ಸಂವಿಧಾನ
+# Indian Constitution AI Chatbot · ಸಂವಿಧಾನ
+
+Samvidhana helps students look up constitutional rights, institutions and articles in English or Kannada. It selects from **37 bilingual study notes** based on selected NCERT chapters for Classes 6–12. Each answer links to a chapter.
+
+| Try asking | Expected result |
+| --- | --- |
+| ಶಿಕ್ಷಣದ ಹಕ್ಕು ಯಾವ ಅನುಚ್ಛೇದ? | ಅನುಚ್ಛೇದ 21A · ಉಚಿತ ಮತ್ತು ಕಡ್ಡಾಯ ಶಿಕ್ಷಣ |
+| What is Article 21? | Protection of life and personal liberty |
+| Explain the Preamble | Constitutional values and goals |
+| Who won the cricket match? | No matching note |
+
+## Quick start on macOS or Linux
+
+Use Python 3.10 or newer. The built-in web interface works without an API key or extra packages.
+
+```bash
+git clone https://github.com/ksbhanuprakash75-cloud/Indian-Constitution-AI-Chatbot.git
+cd Indian-Constitution-AI-Chatbot
+python3 app.py
+```
+
+Open [the local chatbot](http://127.0.0.1:8765). Press Ctrl+C to stop it.
+
+## Run with Streamlit
+
+From the project directory, run the following commands.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+Open [Streamlit](http://localhost:8501). Both interfaces use the same study notes. Choose Auto, ಕನ್ನಡ or English for answers.
+
+## Enable Groq
+
+1. Create a key in the [Groq Console](https://console.groq.com/keys).
+2. Run `cp -n .env.example .env` and edit `.env` locally. Set `GROQ_API_KEY` to your key.
+3. The default model is `openai/gpt-oss-120b`. If Groq returns `model_not_found`, set `GROQ_MODEL` to an available model that supports JSON object responses.
+4. Restart the app. Environment variables take precedence over the file.
+
+Keep credentials out of Git, chat messages and screenshots. Revoke any exposed key. Without a key, use short topic phrases or article numbers.
+
+## Deploy on Streamlit Community Cloud
+
+Open [Streamlit Community Cloud](https://share.streamlit.io/) and create an app from GitHub.
+
+| Setting | Value |
+| --- | --- |
+| Repository | `ksbhanuprakash75-cloud/Indian-Constitution-AI-Chatbot` |
+| Branch | `main` |
+| Main file | `streamlit_app.py` |
+
+For Groq, add `GROQ_API_KEY` as a top-level quoted string in the app’s **Secrets** settings. Deploy and try the questions above. Limit app access if you want to control API usage. GitHub Pages alone cannot run this Python backend.
 
 ## ಪ್ರಾರಂಭಿಸುವುದು
 
@@ -6,12 +61,6 @@
 2. Windows ನಲ್ಲಿ Start.bat ತೆರೆಯಿರಿ. ಮೊದಲ ಬಾರಿ .env ಫೈಲ್ ಸೃಷ್ಟಿಯಾಗುತ್ತದೆ. Groq ಬಳಸಲು ಅದರಲ್ಲಿ GROQ_API_KEY= ನಂತರ ನಿಮ್ಮ key ಬರೆದು ಉಳಿಸಿ. ಸರ್ವರ್ ಮರುಪ್ರಾರಂಭಿಸಿ.
 3. Mac / Linux ನಲ್ಲಿ Terminal ಮೂಲಕ ಈ ಫೋಲ್ಡರ್‌ಗೆ ಬಂದು ಕೆಳಗಿನ ಆಜ್ಞೆಗಳನ್ನು ಬಳಸಿ. ಮೊದಲು .env.example ಅನ್ನು .env ಎಂದು ನಕಲಿಸಿ ನಿಮ್ಮ key ಸೇರಿಸಿ.
 4. ಬ್ರೌಸರ್‌ನಲ್ಲಿ http://127.0.0.1:8765 ತೆರೆಯಿರಿ. ನಿಲ್ಲಿಸಲು Ctrl+C ಬಳಸಿ.
-
-## Setup
-
-Requires only Python 3.10+ and a browser. Extract the entire folder. To enable Groq, copy .env.example to .env and set GROQ_API_KEY using a key from https://console.groq.com/keys. The optional GROQ_MODEL must support JSON object responses. Shell variables take priority. Restart after editing.
-
-Windows users can double-click Start.bat or run `py app.py`. On macOS or Linux run `python3 app.py`. Visit http://127.0.0.1:8765. With a blank key, try “Article 21”, “ಶಿಕ್ಷಣದ ಹಕ್ಕು ಯಾವ ಅನುಚ್ಛೇದ?” or a sample button. Local search supports short, recognised phrases. Use Auto for script detection or choose a language for the answer. English chapter titles are retained.
 
 ## Scope and sources
 
@@ -33,9 +82,3 @@ Keep .env private. Do not share a configured folder. No API key is sent to the b
 ## Maintenance
 
 Each UTF-8 line in lessons.txt contains chapter codes, reference, keywords, English and Kannada separated by vertical bars. Only add verified Constitution material. Source keys in sources.json use the NCERT file code. Update source() for other URL formats. Run `python train.py` and `python -m unittest -v` from this folder, then restart. Tests use simulated Groq responses and require no credentials.
-
-## Streamlit
-
-Install with `python3 -m pip install -r requirements.txt`. Start with `python3 -m streamlit run streamlit_app.py`. The standalone server and Streamlit share the same notes and optional Groq configuration. Both default to `openai/gpt-oss-120b`.
-
-For Streamlit Community Cloud select this repository, the main branch and `streamlit_app.py`. Set GROQ_API_KEY as a top-level string in the service's Secrets settings, then restart. Never commit your key. Without a key, short queries work locally. Keep access private to limit API charges. GitHub Pages cannot run the Python backend.
